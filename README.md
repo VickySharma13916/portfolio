@@ -6,7 +6,7 @@
 
 Frontend Engineer (3.5+ YOE, Delhi, India) building Next.js (App Router), React 19, TypeScript, multi-tenant fintech marketplaces, and 60 FPS browser tooling.
 
-- **Live Demo:** `[Update after Vercel deploy]`
+- **Live Demo:** [vickysharma.vercel.app](https://vickysharma.vercel.app/)
 - **GitHub:** [github.com/VickySharma13916](https://github.com/VickySharma13916)
 - **LinkedIn:** [linkedin.com/in/vickysharma7678](https://www.linkedin.com/in/vickysharma7678)
 - **X:** [x.com/VickySharma8688](https://x.com/VickySharma8688)

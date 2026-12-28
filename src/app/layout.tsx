@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vickysharma.dev"),
+  metadataBase: new URL("https://vickysharma.vercel.app"),
   title: {
     default: "Vicky Sharma — Frontend Engineer",
     template: "%s | Vicky Sharma",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Vicky Sharma — Frontend Engineer",
     description:
       "Multi-tenant banking marketplaces, fintech checkout flows, and 60 FPS browser tools.",
-    url: "https://vickysharma.dev",
+    url: "https://vickysharma.vercel.app",
     siteName: "Vicky Sharma",
     images: [
       {
