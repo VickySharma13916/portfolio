@@ -14,7 +14,13 @@ const NAV_LINKS = [
   { label: "Stack", href: "#stack" },
 ] as const;
 
-export function Header() {
+export function Header({
+  logoUrl = PROFILE.logoUrl,
+  resumeUrl = PROFILE.resumeUrl,
+}: {
+  logoUrl?: string;
+  resumeUrl?: string;
+}) {
   const { scrollTo } = useSmoothScroll();
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -51,10 +57,11 @@ export function Header() {
           className="inline-flex items-center focus:outline-none"
         >
           <Image
-            src="/vs-logo.png"
+            src={logoUrl}
             alt="VS"
             width={40}
             height={40}
+            unoptimized={logoUrl.startsWith("http")}
             className="h-9 w-9 object-contain transition-transform duration-200 hover:scale-105"
             priority
           />
@@ -92,7 +99,7 @@ export function Header() {
           </ul>
 
           <a
-            href={PROFILE.resumeUrl}
+            href={resumeUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 border border-white/[0.14] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors duration-200 hover:border-accent hover:text-accent"

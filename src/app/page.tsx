@@ -10,7 +10,7 @@ export default async function HomePage() {
 
   return (
     <main className="min-h-screen bg-obsidian text-ink">
-      <Header />
+      <Header logoUrl={profile.logoUrl} resumeUrl={profile.resumeUrl} />
       <Hero profile={profile} />
       <SelectedWork projects={projects} />
       <Experience experience={experience} />

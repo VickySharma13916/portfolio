@@ -49,7 +49,8 @@ export const PROFILE = {
   githubLabel: "github.com/VickySharma13916",
   x: "https://x.com/VickySharma8688",
   xLabel: "x.com/VickySharma8688",
-  resumeUrl: "/Vicky_Sharma_Resume.pdf",
+  logoUrl: "https://drive.google.com/uc?export=view&id=1wlGFHMuVPnYID6cArqs9EqUVJfeuQKt_",
+  resumeUrl: "https://drive.google.com/file/d/1M1Nlw5HznbHCGRk4wOWs37BZntt6QiAX/view",
   heroHeadline: "Frontend Engineer building low-latency web & fintech systems.",
   heroSubline:
     "3.5+ years shipping multi-tenant banking marketplaces, PCI-DSS checkout flows, and 60 FPS browser tools in Next.js, React, and TypeScript.",

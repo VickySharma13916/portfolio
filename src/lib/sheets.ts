@@ -21,6 +21,7 @@ export interface ProfileData {
   githubLabel: string;
   x: string;
   xLabel: string;
+  logoUrl: string;
   resumeUrl: string;
   heroHeadline: string;
   heroSubline: string;

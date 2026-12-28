@@ -16,7 +16,7 @@ export default async function ContactPage() {
 
   return (
     <main className="min-h-screen bg-obsidian text-ink">
-      <Header />
+      <Header logoUrl={profile.logoUrl} resumeUrl={profile.resumeUrl} />
 
       <section className="mx-auto max-w-[1440px] px-6 pt-32 pb-24 md:px-10 lg:px-14 lg:pt-40">
         <Link
