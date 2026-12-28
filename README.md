@@ -20,17 +20,16 @@ Frontend Engineer (3.5+ YOE, Delhi, India) building Next.js (App Router), React 
 Browser
  ├── GET /
  │    └── Next.js Server Component (ISR revalidate: 60s)
- │         ├── Reads public Google Sheet CSV export (GOOGLE_SHEET_ID)
- │         │    Tabs: Profile, Projects, Experience, Stack
- │         └── Graceful fallback to src/data/portfolio.ts if unset or unreachable
+ │         ├── Reads public Google Sheet CSV export (Profile, Projects, Experience, Stack)
+ │         └── Graceful fallback to src/data/portfolio.ts if unreachable
  │
  ├── GET /contact
  │    └── Dedicated contact page + validated ContactForm
  │
  └── POST /api/contact
       └── Server-side validation + honeypot check
-           └── POST -> 302 GET to GOOGLE_APPS_SCRIPT_URL
-                └── Appends [Timestamp, Name, Email, Subject, Message] to Contact tab
+           └── POST -> 302 GET to Google Apps Script Web App
+                └── Appends submission to private Contact tab
 ```
 
 ---
@@ -54,40 +53,3 @@ Browser
 - **Custom Cursor:** Native-resolution 48px `VIEW` ring on desktop project rows (scales `0.4 -> 1` without pixelation), disabled on touch devices and automatically hidden on inputs.
 - **Canvas Coordinate Grid:** Lightweight DPR-aware HTML5 `<canvas>` reacting to pointer movement with crosshair ticks and coordinates.
 - **SEO & PWA Manifest:** Configured via `src/app/layout.tsx` (`metadataBase`, canonical URL, Open Graph, Twitter cards) and `src/app/manifest.ts` with `VS` monogram icons.
-
----
-
-## Local Setup
-
-```bash
-git clone https://github.com/VickySharma13916/portfolio.git
-cd portfolio
-npm install
-cp .env.example .env.local
-```
-
-### Environment Variables
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `GOOGLE_SHEET_ID` | Optional | Public Google Sheet ID for live CMS reads (`Profile`, `Projects`, `Experience`, `Stack`). Falls back to `src/data/portfolio.ts` if omitted. |
-| `GOOGLE_APPS_SCRIPT_URL` | Required for `/contact` | Deployed Google Apps Script Web App URL (`/exec`) that writes submissions to the `Contact` tab. |
-| `REVALIDATE_SECRET` | Optional | Reserved for optional on-demand ISR revalidation endpoints. |
-
-### Scripts
-
-```bash
-npm run dev        # Start local development server
-npm run typecheck  # Run TypeScript strict type checking (tsc --noEmit)
-npm run build      # Create production Next.js build
-npm run start      # Serve production build locally
-```
-
----
-
-## Security & Privacy
-
-- **Server-Only Env Vars:** `GOOGLE_SHEET_ID` and `GOOGLE_APPS_SCRIPT_URL` have no `NEXT_PUBLIC_` prefix and are never exposed to the client bundle. `.env.local` is excluded via `.gitignore`.
-- **Separated Sheet Access:** The CMS sheet is shared read-only (`Viewer`) for content tabs; writes are handled exclusively by the deployed Apps Script Web App targeting the `Contact` tab.
-- **Server-Side Validation & Spam Control:** `/api/contact` validates name length, email format, and message length server-side and silently drops honeypot-triggered bot submissions.
-- **Safe Output & External Links:** React auto-escapes all CMS strings (no `dangerouslySetInnerHTML`), `poweredByHeader` is disabled in `next.config.ts`, and external links use `rel="noreferrer"`.
