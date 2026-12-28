@@ -159,6 +159,13 @@ export async function getPortfolioData(): Promise<PortfolioData> {
       const key = row.key as keyof ProfileData;
       const val = row.value;
       if (key && val && key in profile) {
+        // Guard against Google Drive links which block anonymous/incognito hotlinking
+        if (
+          (key === "logoUrl" || key === "resumeUrl") &&
+          val.includes("drive.google.com")
+        ) {
+          continue;
+        }
         profile[key] = val;
       }
     }
